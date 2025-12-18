@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/01 06:59:54 by mvignes           #+#    #+#              #
-#    Updated: 2025/12/01 07:53:04 by mvignes          ###   ########.fr        #
+#    Updated: 2025/12/18 15:14:38 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,8 +18,8 @@ SRCS= ft_swap.c\
 	   
 	  
 
-NAME   	= ft_swap.a
-INC		= ft_swap.h
+NAME   	= push_swap.a
+INC		= push_swap.h
 CC     	= cc -Wall -Wextra -Werror
 
 RM		= rm -f

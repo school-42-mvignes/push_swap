@@ -6,9 +6,11 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 14:01:44 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/17 17:05:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/12/18 19:09:13 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
 
 /*****************/
 /**Fonctionement**/
@@ -20,12 +22,49 @@
 // S'il y a un argument vierge
 // S'il y a un charactere
 // S'il essaie de depasser le int min ou max
-static int	ft_mercato_char()
-{}
+pile	*ft_mercato(pile *pile_a, char *av)
+{
+	char	**tab;
+	int		i;
+	int		tmp;
+	pile	*new;
+
+	i = 0;
+	pile_a = ft_pilelast(pile_a);
+	tab = ft_split(av, ' ');
+	while (tab[i])
+	{
+		tmp = ft_atoi(tab[i]);
+		// pile_a->content = tmp;
+		new = ft_pilenew(tmp);
+		ft_pileadd_back(pile_a, new);
+		pile_a = pile_a->next;
+		i++;
+	}
+	return (pile_a);
+}
 
 int	main(int ac, char *av[])
 {
+	pile	*start;
+	pile	*pile_a;
+	int		extrac;
+
+	start = pile_a;
 	if (ac > 1)
-	{		
+	{
+		extrac = 0;
+		while (ac > extrac)
+		{
+			ft_mercato(pile_a, av[extrac]);
+			extrac++;
+		}
+	}
+	/*********************PARTIE_TEST***********************/
+	pile_a = start;
+	while (pile_a)
+	{
+		printf("%d", pile_a->content);
+		pile_a = pile_a->next;
 	}
 }
