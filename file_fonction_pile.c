@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   file_fonction_pile.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 18:19:44 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/18 19:08:36 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/12/18 22:37:00 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ pile	*ft_pilenew(int content)
 void	ft_pileadd_back(pile *pile_x, pile *new)
 {
 	pile	*last;
+	pile	*first;
 
 	if (!pile_x || !new)
 		return ;
@@ -44,8 +45,10 @@ void	ft_pileadd_back(pile *pile_x, pile *new)
 		pile_x = new;
 		return ;
 	}
+	first = pile_x;
 	last = ft_pilelast(pile_x);
 	last->next = new;
+	new->preview = last;
 }
 
 int	ft_pilesize(pile *pile_x)

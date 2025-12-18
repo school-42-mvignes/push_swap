@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   file_push.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/01 06:43:13 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/18 19:25:15 by mvignes          ###   ########.fr       */
+/*   Created: 2025/12/18 22:44:40 by vignesmatth       #+#    #+#             */
+/*   Updated: 2025/12/18 22:49:48 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_pa(pile *pile_a, pile *pile_b)
+void	ft_pa(pile **pile_a, pile **pile_b)
 {
 	pile	*tmp;
 
@@ -22,7 +22,7 @@ void	ft_pa(pile *pile_a, pile *pile_b)
 	pile_b = tmp;
 }
 
-void	ft_pb(pile *pile_a, pile *pile_b)
+void	ft_pb(pile **pile_a, pile **pile_b)
 {
 	pile	*tmp;
 

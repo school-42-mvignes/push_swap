@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 14:01:44 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/18 19:09:13 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/12/18 22:33:57 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,8 @@ int	main(int ac, char *av[])
 			extrac++;
 		}
 	}
+	else
+		return(1);
 	/*********************PARTIE_TEST***********************/
 	pile_a = start;
 	while (pile_a)

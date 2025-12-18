@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   file_check_error.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/16 16:56:04 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/18 19:23:15 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/12/18 22:36:56 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

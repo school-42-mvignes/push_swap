@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
+#    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/01 06:59:54 by mvignes           #+#    #+#              #
-#    Updated: 2025/12/18 15:14:38 by mvignes          ###   ########.fr        #
+#    Updated: 2025/12/18 22:33:53 by vignesmatth      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 

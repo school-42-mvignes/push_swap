@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/01 06:37:55 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/18 19:32:09 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/12/18 22:51:18 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FT_SWAP_H
-# define FT_SWAP_H
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
 
-# include "libft/libft.h"
+# include "../libft/libft.h"
 # include <limits.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -61,18 +61,18 @@ void			ft_pa(int **pile_a, int **pile_b);
 void			ft_pb(int **pile_a, int **pile_b);
 
 // file_rotate.c
-void			ft_ra(int *pile_a);
-void			ft_rb(int *pile_b);
-void			ft_rr(int *pile_a, int *pile_b);
+void			ft_ra(int **pile_a);
+void			ft_rb(int **pile_b);
+void			ft_rr(int **pile_a, int **pile_b);
 
 // file_rreverse.c
-void			ft_rra(int *pile_a);
-void			ft_rrb(int *pile_b);
-void			ft_rrr(int *pile_a, int *pile_b);
+void			ft_rra(int **pile_a);
+void			ft_rrb(int **pile_b);
+void			ft_rrr(int **pile_a, int **pile_b);
 
 // file_swap.c
-void			ft_sa(int *pile_a);
-void			ft_sb(int *pile_b);
-void			ft_ss(int *pile_a, int *pile_b);
+void			ft_sa(int **pile_a);
+void			ft_sb(int **pile_b);
+void			ft_ss(int **pile_a, int **pile_b);
 
 #endif
