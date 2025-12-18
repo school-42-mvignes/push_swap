@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/01 06:37:55 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/16 16:59:56 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/12/18 13:30:38 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,15 @@
 typedef struct s_list
 {
 	void			*content;
+	int				mediane02;
+	int				mediane01;
+	int				mediane0;
+	int				mediane1;
+	int				mediane2;
 	struct s_list	*next;
 	struct s_list	*preview;
 }					t_list;
+
 
 //file_push.c
 void	ft_pa(int **pile_a, int **pile_b);
