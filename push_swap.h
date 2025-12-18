@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/01 06:37:55 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/18 19:08:04 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/12/18 19:32:09 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,10 +38,24 @@ pile			*ft_pilenew(int content);
 void			ft_pileadd_back(pile *pile_x, pile *new);
 int				ft_pilesize(pile *pile_x);
 
-// main.c
+//main.c
 pile			*ft_mercato(pile *pile_a, char *av);
 int				main(int ac, char *av[]);
 
+
+//file_check_error.c
+int	error_boublon(pile *pile_a);
+int	error_limits(pile *pile_a);
+int	error_char(pile *pile_a);
+int	manager_error(pile **pile_a);
+
+
+
+/************************************************************/
+/*********************-*-*-*-*-*-*--*-*-*********************/
+/*********************-*Fonction_sujet*-*********************/
+/*********************-*-*-*-*-*-*--*-*-*********************/
+/************************************************************/
 // file_push.c
 void			ft_pa(int **pile_a, int **pile_b);
 void			ft_pb(int **pile_a, int **pile_b);
