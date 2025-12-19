@@ -6,17 +6,17 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/01 06:59:54 by mvignes           #+#    #+#              #
-#    Updated: 2025/12/19 14:25:42 by mvignes          ###   ########.fr        #
+#    Updated: 2025/12/19 15:12:33 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-SRCS= ft_swap.c\
+SRCS= file_swap.c\
 	  file_push.c\
 	  file_rotate.c\
 	  file_rreverse.c\
-	  
-	   
-	 test 
+	  file_check_error.c\
+	  file_fonction_pile.c\
+
 
 NAME   	= push_swap.a
 INC		= push_swap.h

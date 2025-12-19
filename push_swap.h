@@ -6,14 +6,14 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/01 06:37:55 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/19 13:58:38 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/12/19 15:18:55 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "../libft/libft.h"
+# include "libft/libft.h"
 # include <limits.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -23,11 +23,7 @@
 typedef struct t_pile
 {
 	int			content;
-	int			mediane02;
-	int			mediane01;
-	int			mediane0;
-	int			mediane1;
-	int			mediane2;
+	int			mediane;
 	struct pile	*next;
 	struct pile	*preview;
 }				t_pile;
@@ -39,7 +35,7 @@ void			ft_pileadd_back(t_pile *pile_x, t_pile *new);
 int				ft_pilesize(t_pile *pile_x);
 
 //main.c
-t_pile			*ft_mercato(t_pile *pile_a, char *av);
+t_pile			*ft_mercato(t_pile **pile_a, char *av);
 int				main(int ac, char *av[]);
 
 
@@ -57,22 +53,22 @@ int	manager_error(t_pile **pile_a);
 /*********************-*-*-*-*-*-*--*-*-*********************/
 /************************************************************/
 // file_push.c
-void			ft_pa(int **pile_a, int **pile_b);
-void			ft_pb(int **pile_a, int **pile_b);
+void			ft_pa(t_pile **pile_a, t_pile **pile_b);
+void			ft_pb(t_pile **pile_a, t_pile **pile_b);
 
 // file_rotate.c
-void			ft_ra(int **pile_a);
-void			ft_rb(int **pile_b);
-void			ft_rr(int **pile_a, int **pile_b);
+void			ft_ra(t_pile **pile_a);
+void			ft_rb(t_pile **pile_b);
+void			ft_rr(t_pile **pile_a, t_pile **pile_b);
 
 // file_rreverse.c
-void			ft_rra(int **pile_a);
-void			ft_rrb(int **pile_b);
-void			ft_rrr(int **pile_a, int **pile_b);
+void			ft_rra(t_pile **pile_a);
+void			ft_rrb(t_pile **pile_b);
+void			ft_rrr(t_pile **pile_a, t_pile **pile_b);
 
 // file_swap.c
-void			ft_sa(int **pile_a);
-void			ft_sb(int **pile_b);
-void			ft_ss(int **pile_a, int **pile_b);
+void			ft_sa(t_pile **pile_a);
+void			ft_sb(t_pile **pile_b);
+void			ft_ss(t_pile **pile_a, t_pile **pile_b);
 
 #endif

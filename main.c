@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 14:01:44 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/19 14:02:21 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/12/19 17:11:26 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 // S'il y a un argument vierge
 // S'il y a un charactere
 // S'il essaie de depasser le int min ou max
-t_pile	*ft_mercato(t_pile *pile_a, char *av)
+t_pile	*ft_mercato(t_pile **pile_a, char *av)
 {
 	char	**tab;
 	int		i;
@@ -30,23 +30,22 @@ t_pile	*ft_mercato(t_pile *pile_a, char *av)
 	t_pile	*new;
 
 	i = 0;
-	pile_a = ft_pilelast(pile_a);
 	tab = ft_split(av, ' ');
 	while (tab[i])
 	{
 		tmp = ft_atoi(tab[i]);
 		// pile_a->content = tmp;
 		new = ft_pilenew(tmp);
-		ft_pileadd_back(pile_a, new);
-		pile_a = pile_a->next;
+		new->next = (*pile_a);
+		(*pile_a) = new;
 		i++;
 	}
-	return (pile_a);
+	return (*pile_a);
 }
 
 int	main(int ac, char *av[])
 {
-	t_pile	*head_a;
+	t_pile	**head_a;
 	int		extrac;
 
 	head_a = ft_pilenew(0);
@@ -55,7 +54,7 @@ int	main(int ac, char *av[])
 		extrac = 0;
 		while (ac > extrac)
 		{
-			head_a = ft_mercato(head_a, av[extrac]);
+			*head_a = ft_mercato(*head_a, av[extrac]);
 			extrac++;
 		}
 	}
@@ -63,10 +62,21 @@ int	main(int ac, char *av[])
 		return(1);
 	/*********************PARTIE_TEST***********************/
 	t_pile	*pile_a;
-	pile_a = head_a;
+	pile_a = *head_a;
 	while (pile_a)
 	{
 		printf("%d", pile_a->content);
 		pile_a = pile_a->next;
 	}
+/*	t_pile	*oui;
+	int	sizepile = ft_pilesize(pile_a);
+ 	while (sizepile > 0)
+	{
+		oui = pile_a->next;
+		pile_a->content = NULL;
+		free(pile_a->content);
+		free(pile_a);
+		pile_a = oui;
+		sizepile--;
+	} */
 }
