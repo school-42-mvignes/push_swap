@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
+#    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/01 06:59:54 by mvignes           #+#    #+#              #
-#    Updated: 2025/12/18 22:59:10 by vignesmatth      ###   ########.fr        #
+#    Updated: 2025/12/19 14:25:42 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ SRCS= ft_swap.c\
 	  file_rreverse.c\
 	  
 	   
-	  
+	 test 
 
 NAME   	= push_swap.a
 INC		= push_swap.h
