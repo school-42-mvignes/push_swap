@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/01 06:37:55 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/18 22:51:18 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2025/12/19 13:58:38 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 # include <unistd.h>
 
 // structure
-typedef struct pile
+typedef struct t_pile
 {
 	int			content;
 	int			mediane02;
@@ -30,24 +30,24 @@ typedef struct pile
 	int			mediane2;
 	struct pile	*next;
 	struct pile	*preview;
-}				pile;
+}				t_pile;
 
 // file_fonction_pile.c
-pile			*ft_pilelast(pile *pile_x);
-pile			*ft_pilenew(int content);
-void			ft_pileadd_back(pile *pile_x, pile *new);
-int				ft_pilesize(pile *pile_x);
+t_pile			*ft_pilelast(t_pile *pile_x);
+t_pile			*ft_pilenew(int content);
+void			ft_pileadd_back(t_pile *pile_x, t_pile *new);
+int				ft_pilesize(t_pile *pile_x);
 
 //main.c
-pile			*ft_mercato(pile *pile_a, char *av);
+t_pile			*ft_mercato(t_pile *pile_a, char *av);
 int				main(int ac, char *av[]);
 
 
 //file_check_error.c
-int	error_boublon(pile *pile_a);
-int	error_limits(pile *pile_a);
-int	error_char(pile *pile_a);
-int	manager_error(pile **pile_a);
+int	error_boublon(t_pile **pile_a);
+int	error_limits(t_pile **pile_a);
+int	error_char(t_pile **pile_a);
+int	manager_error(t_pile **pile_a);
 
 
 

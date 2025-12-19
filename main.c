@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 14:01:44 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/18 22:33:57 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2025/12/19 14:02:21 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,12 @@
 // S'il y a un argument vierge
 // S'il y a un charactere
 // S'il essaie de depasser le int min ou max
-pile	*ft_mercato(pile *pile_a, char *av)
+t_pile	*ft_mercato(t_pile *pile_a, char *av)
 {
 	char	**tab;
 	int		i;
 	int		tmp;
-	pile	*new;
+	t_pile	*new;
 
 	i = 0;
 	pile_a = ft_pilelast(pile_a);
@@ -46,24 +46,24 @@ pile	*ft_mercato(pile *pile_a, char *av)
 
 int	main(int ac, char *av[])
 {
-	pile	*start;
-	pile	*pile_a;
+	t_pile	*head_a;
 	int		extrac;
 
-	start = pile_a;
+	head_a = ft_pilenew(0);
 	if (ac > 1)
 	{
 		extrac = 0;
 		while (ac > extrac)
 		{
-			ft_mercato(pile_a, av[extrac]);
+			head_a = ft_mercato(head_a, av[extrac]);
 			extrac++;
 		}
 	}
 	else
 		return(1);
 	/*********************PARTIE_TEST***********************/
-	pile_a = start;
+	t_pile	*pile_a;
+	pile_a = head_a;
 	while (pile_a)
 	{
 		printf("%d", pile_a->content);

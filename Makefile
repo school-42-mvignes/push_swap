@@ -6,7 +6,7 @@
 #    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/01 06:59:54 by mvignes           #+#    #+#              #
-#    Updated: 2025/12/18 22:33:53 by vignesmatth      ###   ########.fr        #
+#    Updated: 2025/12/18 22:59:10 by vignesmatth      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ SRCS= ft_swap.c\
 	  file_push.c\
 	  file_rotate.c\
 	  file_rreverse.c\
-	  ft_swap.c
+	  
 	   
 	  
 

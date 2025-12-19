@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   file_check_error.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/16 16:56:04 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/18 22:36:56 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2025/12/19 13:58:58 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 
 #include "push_swap.h"
 
-int	error_boublon(pile *pile_a)
+int	error_boublon(t_pile **pile_a)
 {
 	static int	**check;
 	int			i;
@@ -39,7 +39,7 @@ int	error_boublon(pile *pile_a)
 	}
 }
 
-int	error_limits(pile *pile_a)
+int	error_limits(t_pile **pile_a)
 {
 	int	error;
 	int	len;
@@ -48,7 +48,7 @@ int	error_limits(pile *pile_a)
 	len = ft_pilesize(pile_a);
 	while (pile_a)
 	{
-		if (pile_a->content > INT_MIN && pile_a->content < INT_MAX)
+		if ((*pile_a)->content > INT_MIN && (*pile_a)->content < INT_MAX)
 			error++;
 	}
 	if (error != error)
@@ -56,11 +56,11 @@ int	error_limits(pile *pile_a)
 	return(0);
 }
 
-int	error_char(pile *pile_a)
+int	error_char(t_pile **pile_a)
 {
 }
 
-int	manager_error(pile **pile_a)
+int	manager_error(t_pile **pile_a)
 {
 	int	error;
 

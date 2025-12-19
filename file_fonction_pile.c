@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   file_fonction_pile.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 18:19:44 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/18 22:37:00 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2025/12/19 13:58:00 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-pile	*ft_pilelast(pile *pile_x)
+t_pile	*ft_pilelast(t_pile *pile_x)
 {
 	if (!pile_x)
 		return (NULL);
@@ -21,11 +21,11 @@ pile	*ft_pilelast(pile *pile_x)
 	return (pile_x);
 }
 
-pile	*ft_pilenew(int content)
+t_pile	*ft_pilenew(int content)
 {
-	pile	*element;
+	t_pile	*element;
 
-	element = malloc(sizeof(pile));
+	element = malloc(sizeof(t_pile));
 	if (!element)
 		return (0);
 	element->content = content;
@@ -33,10 +33,10 @@ pile	*ft_pilenew(int content)
 	return (element);
 }
 
-void	ft_pileadd_back(pile *pile_x, pile *new)
+void	ft_pileadd_back(t_pile *pile_x, t_pile *new)
 {
-	pile	*last;
-	pile	*first;
+	t_pile	*last;
+	t_pile	*first;
 
 	if (!pile_x || !new)
 		return ;
@@ -51,7 +51,7 @@ void	ft_pileadd_back(pile *pile_x, pile *new)
 	new->preview = last;
 }
 
-int	ft_pilesize(pile *pile_x)
+int	ft_pilesize(t_pile *pile_x)
 {
 	int	i;
 
