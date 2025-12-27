@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:27:53 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/12 18:43:57 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/12/27 13:16:56 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_atoi(const char *nptr)
+long	ft_atoi(const char *nptr)
 {
-	int	i;
-	int	sign;
-	int	result;
+	int		i;
+	int		sign;
+	long	result;
 
 	i = 0;
 	sign = 1;
@@ -34,5 +34,7 @@ int	ft_atoi(const char *nptr)
 		result = 10 * result + (nptr[i] - '0');
 		i++;
 	}
+	if (nptr[i] != '\0')
+		return (0);
 	return (result * sign);
 }

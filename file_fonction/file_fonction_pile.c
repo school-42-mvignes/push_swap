@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   file_fonction_pile.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
+/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 18:19:44 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/19 17:23:56 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/12/27 13:35:23 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 t_pile	*ft_pilelast(t_pile *pile_x)
 {
@@ -33,24 +33,6 @@ t_pile	*ft_pilenew(int content)
 	return (element);
 }
 
-void	ft_pileadd_back(t_pile *pile_x, t_pile *new)
-{
-	t_pile	*last;
-	t_pile	*first;
-
-	if (!pile_x || !new)
-		return ;
-	if (!pile_x)
-	{
-		pile_x = new;
-		return ;
-	}
-	first = pile_x;
-	last = ft_pilelast(pile_x);
-	last->next = new;
-	new->preview = last;
-}
-
 int	ft_pilesize(t_pile *pile_x)
 {
 	int	i;
@@ -62,4 +44,19 @@ int	ft_pilesize(t_pile *pile_x)
 		pile_x = pile_x->next;
 	}
 	return (i);
+}
+
+void ft_pileclear(t_pile **pile_x)
+{
+    t_pile *tmp;
+
+    if (!pile_x)  // ← Sécurité si on passe NULL
+        return;
+
+    while (*pile_x)
+    {
+        tmp = (*pile_x)->next;  // ← Sauvegarder le suivant
+        free(*pile_x);          // ← Libérer le nœud actuel
+        *pile_x = tmp;          // ← Avancer dans la liste
+    }
 }
