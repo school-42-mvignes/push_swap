@@ -6,7 +6,7 @@
 #    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/26 16:21:52 by vignesmatth       #+#    #+#              #
-#    Updated: 2025/12/27 13:42:18 by vignesmatth      ###   ########.fr        #
+#    Updated: 2025/12/28 12:15:59 by vignesmatth      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,7 +22,7 @@ LIBFT       = $(LIBFT_DIR)/libft.a
 FONCT_DIR   = fonction_sujet
 FONCT_LIB   = $(FONCT_DIR)/fonction_sujet.a
 
-PUSH_S_DIR  = file_fonction
+PUSH_S_DIR  = init_fonction
 PUSH_S_LIB  = $(PUSH_S_DIR)/push_s.a
 
 all: $(LIBFT) $(FONCT_LIB) $(PUSH_S_LIB) $(NAME)
