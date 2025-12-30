@@ -6,7 +6,7 @@
 #    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/26 16:10:23 by vignesmatth       #+#    #+#              #
-#    Updated: 2025/12/27 09:58:22 by vignesmatth      ###   ########.fr        #
+#    Updated: 2025/12/29 01:41:14 by vignesmatth      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,12 +15,13 @@ SRCS= file_check_error.c\
 	  file_parcing_utile.c\
 	  file_main.c\
 
-NAME   	= push_s.a
-INCLUDES= -I. -I.. -I../libft
-CC     	= -cc -Wall -Wextra -Werror
+NAME   		= push_s.a
+INCLUDES	= -I. -I.. -I../libft
+CC          = gcc
+CFLAGS      = -Wall -Wextra -Werror
 
-RM		= rm -f
-OBJS	  = $(SRCS:.c=.o)
+RM			= rm -f
+OBJS	 	= $(SRCS:.c=.o)
 
 %.o: %.c ../push_swap.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@

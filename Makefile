@@ -6,7 +6,7 @@
 #    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/26 16:21:52 by vignesmatth       #+#    #+#              #
-#    Updated: 2025/12/28 12:15:59 by vignesmatth      ###   ########.fr        #
+#    Updated: 2025/12/30 15:16:25 by vignesmatth      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,19 +16,26 @@ CC          = gcc
 CFLAGS      = -Wall -Wextra -Werror -g
 INCLUDES    = -Ipush_s -Ilibft -Ifonction_sujet
 
+#=====Libft avec atoi modifier=====#
 LIBFT_DIR   = libft
 LIBFT       = $(LIBFT_DIR)/libft.a
 
-FONCT_DIR   = fonction_sujet
+#=====Fonction demandé dans le sujet=====#
+FONCT_DIR   = sujet_fonction
 FONCT_LIB   = $(FONCT_DIR)/fonction_sujet.a
 
+#=====Fonction pour initialisé le programme=====#
 PUSH_S_DIR  = init_fonction
 PUSH_S_LIB  = $(PUSH_S_DIR)/push_s.a
 
-all: $(LIBFT) $(FONCT_LIB) $(PUSH_S_LIB) $(NAME)
+#=====Fonction algorithme=====# pas encore codé, faut encore faire les fonctions et le makefile
+ALGO_DIR	= algo_fonction
+ALGO_LIB	=$(ALGO_DIR)/algo_fonction.a
 
-$(NAME): $(LIBFT) $(FONCT_LIB) $(PUSH_S_LIB)
-	$(CC) $(CFLAGS) $(LIBFT) $(FONCT_LIB) $(PUSH_S_LIB) -o $(NAME)
+all: $(LIBFT) $(FONCT_LIB) $(PUSH_S_LIB) $(ALGO_LIB) $(NAME)
+
+$(NAME): $(LIBFT) $(FONCT_LIB) $(PUSH_S_LIB) $(ALGO_LIB)
+	$(CC) $(CFLAGS) $(ALGO_LIB) $(PUSH_S_LIB) $(FONCT_LIB) $(LIBFT) -o $(NAME)
 	@printf "\e[1;32m\n"
 	@printf "   ___           _       __                      \n"
 	@printf "  / _ \_   _ ___| |__   / _\_       ____ _ _ __   \n"
@@ -37,8 +44,8 @@ $(NAME): $(LIBFT) $(FONCT_LIB) $(PUSH_S_LIB)
 	@printf "\/     \__,_|___/_| |_| \__/  \_/\_/ \__,_| .__/  \n"
 	@printf "                                          |_|     \n"
 	@printf " \n"
-	@printf " _ __ _____   _(_) __ _ _ __   ___  ___  \n"
-	@printf "| '_ ' _ \ \ / / |/ _  |  _ \ / _ \/ __| \n"
+	@printf " _ __ _____   _(_) __ _ _ ___  ___  ___  \n"
+	@printf "| '_ ' _ \ \ / / |/ _  |  _  \/ _ \/ __| \n"
 	@printf "| | | | | \ V /| | (_| | | | |  __/\__ \ \n"
 	@printf "|_| |_| |_|\_/ |_|\__, |_| |_|\___||___/ \n"
 	@printf "                  |___/                  \n"
@@ -54,16 +61,21 @@ $(FONCT_LIB):
 $(PUSH_S_LIB):
 	@make -C $(PUSH_S_DIR)
 
+$(ALGO_LIB):
+	@make -C $(ALGO_DIR)
+
 clean:
 	@make clean -C $(LIBFT_DIR)
 	@make clean -C $(FONCT_DIR)
 	@make clean -C $(PUSH_S_DIR)
+	@make clean -C $(ALGO_DIR)
 
 fclean: clean
 	rm -f $(NAME)
 	@make fclean -C $(LIBFT_DIR)
 	@make fclean -C $(FONCT_DIR)
 	@make fclean -C $(PUSH_S_DIR)
+	@make fclean -C $(ALGO_DIR)
 
 re: fclean all
 

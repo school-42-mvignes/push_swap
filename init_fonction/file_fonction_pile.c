@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 18:19:44 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/27 13:35:23 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2025/12/30 01:39:09 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ t_pile	*ft_pilenew(int content)
 	if (!element)
 		return (0);
 	element->content = content;
+	element->index = -1;
 	element->next = 0;
 	return (element);
 }

@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/01 06:37:55 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/27 13:35:10 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2025/12/30 11:11:23 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ typedef struct s_pile
 {
 	long int		content;
 	int				mediane;
+	int				index;
 	struct s_pile	*next;
 	struct s_pile	*preview;
 }					t_pile;
@@ -36,6 +37,7 @@ void			ft_pileclear(t_pile **pile_x);
 
 //main.c
 int				main(int ac, char *av[]);
+void 			print_manager(t_pile *pile_a, t_pile *pile_b);
 
 //mercato.c
 t_pile			*ft_mercato(t_pile **pile_a, char *av);
@@ -52,6 +54,13 @@ int				manager_error(t_pile *pile_a);
 t_pile    		*red_alert(t_pile **pile_a);
 t_pile 			*free_and_exit(t_pile **pile_a, char **tab);
 
+//algo.c
+t_pile    		*init_algo(t_pile **pile_a, t_pile **pile_b);
+int 			check_good_pile_reverse(t_pile *pile_x);
+int 			check_good_pile(t_pile *pile_x);
+void    		sort_for_3(t_pile **pile_a);
+void    		write_index(t_pile **pile_a, int size);
+void    sort_for_5(t_pile **pile_a, t_pile **pile_b);
 
 
 /************************************************************/

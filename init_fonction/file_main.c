@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 14:01:44 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/27 13:41:33 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2025/12/30 11:22:57 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,13 +64,13 @@ static void print_pile(t_pile *pile_x)
     tmp = pile_x;
     while (tmp)
     {
-        printf("%ld\n", tmp->content);
+        printf("content :%ld index :%d\n", tmp->content, tmp->index);
         tmp = tmp->next;
     }
 }
 
 /*****************PRINT-PILE*****************/
-static void print_manager(t_pile *pile_a, t_pile *pile_b)
+void print_manager(t_pile *pile_a, t_pile *pile_b)
 {
     printf("\n========== ÉTAT DES PILES ==========\n");
     printf("PILE A :\n");
@@ -106,9 +106,8 @@ static int	init_piles(t_pile **pile_a, t_pile **pile_b, int ac, char **av)
     return (1);
 }
 
-
-/*****************MAIN*****************/
-int main(int ac, char **av)
+/*****************MAIN**************c'est ce main a reprendre***/
+int main(int ac, char *av[])
 {
     t_pile *pile_a;
     t_pile *pile_b;
@@ -118,10 +117,40 @@ int main(int ac, char **av)
     if (!init_piles(&pile_a, &pile_b, ac, av))
         return (0);
     print_manager(pile_a, pile_b);
+    pile_a = init_algo(&pile_a, &pile_b);
+    print_manager(pile_a, pile_b);
     ft_pileclear(&pile_a);
     return (1);
 }
 
+/* int main(int ac, char *av[])
+{
+    t_pile *pile_a;
+    t_pile *pile_b;
+
+    printf("=== DÉBUT MAIN ===\n");
+    
+    if (ac < 2 || av[1][0] == '\0')
+        return (0);
+    
+    printf("=== AVANT init_piles ===\n");
+    if (!init_piles(&pile_a, &pile_b, ac, av))
+    {
+        printf("init_piles a échoué\n");
+        return (0);
+    }
+    printf("=== APRÈS init_piles ===\n");
+    printf("pile_a = %p\n", (void *)pile_a);
+    printf("pile_b = %p\n", (void *)pile_b);
+    
+    printf("=== AVANT init_algo ===\n");
+    pile_a = init_algo(&pile_a, &pile_b);
+    printf("=== APRÈS init_algo ===\n");
+    
+    print_manager(pile_a, pile_b);
+    ft_pileclear(&pile_a);
+    return (1);
+} */
 
 
 /*****************MAIN*****************/

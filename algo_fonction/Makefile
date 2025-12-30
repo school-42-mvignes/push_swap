@@ -5,29 +5,29 @@
 #                                                     +:+ +:+         +:+      #
 #    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2025/12/01 06:59:54 by mvignes           #+#    #+#              #
-#    Updated: 2025/12/26 17:22:33 by vignesmatth      ###   ########.fr        #
+#    Created: 2025/12/29 01:06:27 by vignesmatth       #+#    #+#              #
+#    Updated: 2025/12/30 14:48:31 by vignesmatth      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-SRCS= file_swap.c\
-	  file_push.c\
-	  file_rotate.c\
-	  file_rreverse.c\
+SRCS		= algo.c\
+			file_init.c\
 
-NAME   	= fonction_sujet.a
-INCLUDES= -I. -I.. -I../libft
-CC     	= cc -Wall -Wextra -Werror
 
-RM		= rm -f
-OBJS	  = $(SRCS:.c=.o)
+NAME   		= algo_fonction.a
+INCLUDES	= -I. -I.. -I../libft
+CC          = gcc
+CFLAGS      = -Wall -Wextra -Werror
+
+RM			= rm -f
+OBJS	  	= $(SRCS:.c=.o)
 
 %.o: %.c ../push_swap.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 all: $(NAME)
 
-$(NAME): $(OBJS) 
+$(NAME): $(OBJS) ../push_swap.h
 	ar rcs $(NAME) $(OBJS)
 
 clean:
