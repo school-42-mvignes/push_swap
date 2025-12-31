@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 22:47:55 by vignesmatth       #+#    #+#             */
-/*   Updated: 2025/12/26 16:29:40 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2025/12/31 18:08:45 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,17 +32,20 @@ void	ft_rreverse(t_pile **pile_x)
 void	rra(t_pile **pile_a)
 {
 	ft_rreverse(pile_a);
+	write(1, "rra\n", 4);
 }
 
 void	rrb(t_pile **pile_b)
 {
 	ft_rreverse(pile_b);
+	write(1, "rrb\n", 4);
 }
 
 void	rrr(t_pile **pile_a, t_pile **pile_b)
 {
 	ft_rreverse(pile_a);
 	ft_rreverse(pile_b);
+	write(1, "rrr\n", 4);
 }
 
 /* void	ft_rrb(t_pile **pile_b)

@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 22:44:40 by vignesmatth       #+#    #+#             */
-/*   Updated: 2025/12/26 16:29:40 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2025/12/31 18:07:36 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ void	pb(t_pile **pile_a, t_pile **pile_b)
 	*pile_a = (*pile_a)->next;
 	tmp->next = *pile_b;
 	*pile_b = tmp;
+	write(1, "pb\n", 3);
 }
 
 void	pa(t_pile **pile_a, t_pile **pile_b)
@@ -34,4 +35,5 @@ void	pa(t_pile **pile_a, t_pile **pile_b)
 	*pile_b = (*pile_b)->next;
 	tmp->next = *pile_a;
 	*pile_a = tmp;
+	write(1, "pa\n", 3);
 }

@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 22:47:38 by vignesmatth       #+#    #+#             */
-/*   Updated: 2025/12/26 16:29:40 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2025/12/31 18:08:00 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,17 +31,20 @@ static void	ft_rotate(t_pile **pile_x)
 void	ra(t_pile **pile_a)
 {
 	ft_rotate(pile_a);
+	write(1, "ra\n", 3);
 }
 
 void	rb(t_pile **pile_b)
 {
 	ft_rotate(pile_b);
+	write(1, "rb\n", 3);
 }
 
 void	rr(t_pile **pile_a, t_pile **pile_b)
 {
 	ft_rotate(pile_a);
 	ft_rotate(pile_b);
+	write(1, "rr\n", 3);
 }
 
 /*

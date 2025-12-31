@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 14:01:44 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/30 11:22:57 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2025/12/31 18:02:42 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static void print_pile(t_pile *pile_x)
     tmp = pile_x;
     while (tmp)
     {
-        printf("content :%ld index :%d\n", tmp->content, tmp->index);
+        printf("content :%ld, index :%d, chunk :%d, chunk nb:%d\n", tmp->content, tmp->index, tmp->chunk, tmp->chunk_nb);
         tmp = tmp->next;
     }
 }
@@ -116,9 +116,9 @@ int main(int ac, char *av[])
         return (0);
     if (!init_piles(&pile_a, &pile_b, ac, av))
         return (0);
-    print_manager(pile_a, pile_b);
+//    print_manager(pile_a, pile_b);
     pile_a = init_algo(&pile_a, &pile_b);
-    print_manager(pile_a, pile_b);
+//    print_manager(pile_a, pile_b);
     ft_pileclear(&pile_a);
     return (1);
 }

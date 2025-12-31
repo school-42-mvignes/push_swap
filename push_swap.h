@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/01 06:37:55 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/30 11:11:23 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2025/12/31 16:23:36 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,8 @@
 typedef struct s_pile
 {
 	long int		content;
-	int				mediane;
+	int				chunk_nb;
+	int				chunk;
 	int				index;
 	struct s_pile	*next;
 	struct s_pile	*preview;
@@ -60,7 +61,16 @@ int 			check_good_pile_reverse(t_pile *pile_x);
 int 			check_good_pile(t_pile *pile_x);
 void    		sort_for_3(t_pile **pile_a);
 void    		write_index(t_pile **pile_a, int size);
-void    sort_for_5(t_pile **pile_a, t_pile **pile_b);
+void    		sort_for_5(t_pile **pile_a, t_pile **pile_b);
+int				calcul_racine_carre(int n);
+void    		mega_sort(t_pile **pile_a, t_pile **pile_b, int size);
+int				add_chunk(t_pile *pile_a, int size);
+//void deportation_to_b(t_pile **pile_a, t_pile **pile_b, int size, int chunk_size);
+void deportation_to_b(t_pile **pile_a, t_pile **pile_b, int size);
+void deportation_to_a(t_pile **pile_a, t_pile **pile_b);
+int verif_chunk(t_pile *pile_a, int push_chunk);
+void	add_index(t_pile *pile_a, int size);
+void rotate_max_to_top(t_pile **pile_b);
 
 
 /************************************************************/
