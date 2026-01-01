@@ -6,13 +6,13 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/31 16:18:13 by vignesmatth       #+#    #+#             */
-/*   Updated: 2025/12/31 16:27:24 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/01 15:12:54 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	index_replace(t_pile *pile_a, int value, int i)
+void	index_replace(t_pile *pile_a, int value, int i)
 {
 	t_pile	*tmp;
 
@@ -28,7 +28,7 @@ static void	index_replace(t_pile *pile_a, int value, int i)
 	tmp->index = i;
 }
 
-static int	min_nbr(t_pile *pile_a)
+int	min_nbr(t_pile *pile_a)
 {
 	t_pile		*tmp;
 	long int	min;

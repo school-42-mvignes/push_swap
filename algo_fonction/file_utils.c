@@ -1,28 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   file_algo_faible.c                                 :+:      :+:    :+:   */
+/*   file_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/28 18:07:53 by vignesmatth       #+#    #+#             */
-/*   Updated: 2025/12/31 16:27:06 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/01 15:22:08 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
-int calcul_racine_carre(int n)
-{
-    int i;
-
-    if (n <= 0)
-        return (0);
-    i = 1;
-    while (i * i < n)
-        i++;
-    return (i);
-}
 
 int check_good_pile(t_pile *pile_x)
 {
@@ -51,3 +39,43 @@ int check_good_pile_reverse(t_pile *pile_x)
     }
     return (1);
 }
+
+int find_max_index(t_pile *pile)
+{
+    int max = pile->index;
+    
+    while (pile)
+    {
+        if (pile->index > max)
+            max = pile->index;
+        pile = pile->next;
+    }
+    return (max);
+}
+
+int find_position(t_pile *pile, int target_index)
+{
+    int pos = 0;
+    
+    while (pile)
+    {
+        if (pile->index == target_index)
+            return (pos);
+        pos++;
+        pile = pile->next;
+    }
+    return (-1);
+}
+
+/* int find_min_index(t_pile *pile)
+{
+    int min = pile->index;
+    
+    while (pile)
+    {
+        if (pile->index < min)
+            min = pile->index;
+        pile = pile->next;
+    }
+    return (min);
+} */

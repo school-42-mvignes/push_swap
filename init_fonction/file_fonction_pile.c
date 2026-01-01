@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 18:19:44 by mvignes           #+#    #+#             */
-/*   Updated: 2025/12/31 14:10:36 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/01 12:11:02 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,8 @@ t_pile	*ft_pilenew(int content)
 		return (0);
 	element->content = content;
 	element->index = -1;
-	element->chunk_nb = -1;
+	element->chunk_max = -1;
+	element->chunk_size = -1;
 	element->chunk = -1;
 	element->next = 0;
 	return (element);
@@ -62,4 +63,20 @@ void ft_pileclear(t_pile **pile_x)
         free(*pile_x);          // ← Libérer le nœud actuel
         *pile_x = tmp;          // ← Avancer dans la liste
     }
+}
+void	ft_piletadd_back(t_pile **pile_x, t_pile *new)
+{
+	t_pile	*last;
+
+	if (!pile_x || !new)
+		return ;
+	if (!*pile_x)
+	{
+		*pile_x = new;
+		return ;
+	}
+	last = *pile_x;
+	while (last->next)
+		last = last->next;
+	last->next = new;
 }

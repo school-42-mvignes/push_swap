@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 11:19:13 by vignesmatth       #+#    #+#             */
-/*   Updated: 2025/12/31 18:05:05 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/01 15:22:33 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ t_pile *init_algo(t_pile **pile_a, t_pile **pile_b)
 
     size = ft_pilesize(*pile_a);
     add_index(*pile_a, size);
+    add_chunk(*pile_a, size);
     if (size == 2 && (*pile_a)->content > (*pile_a)->next->content)
         sa(pile_a);
     else if (size == 3)
@@ -35,35 +36,24 @@ void    sort_for_3(t_pile **pile_a)
         return;
     else if (check_good_pile_reverse(*pile_a)) // 321
     {
-//        printf("good pile féro, finnn, presque\n");
         sa(pile_a);
         rra(pile_a);
     }
     else if ((*pile_a)->content < (*pile_a)->next->next->content &&
             (*pile_a)->next->content > (*pile_a)->next->next->content) // 132
     {
-//        printf("132, RRA + SA\n");
         rra(pile_a);
         sa(pile_a);
     }
     else if ((*pile_a)->content < (*pile_a)->next->next->content &&
             (*pile_a)->next->content < (*pile_a)->next->next->content) // 213
-    {
-//        printf("213, SA\n");
         sa(pile_a);
-    }
     else if ((*pile_a)->content > (*pile_a)->next->next->content &&
             (*pile_a)->next->content > (*pile_a)->next->next->content) // 231
-    {
-//        printf("231, RRA\n");
         rra(pile_a);
-    }
     else if ((*pile_a)->content > (*pile_a)->next->next->content &&
     (*pile_a)->next->content < (*pile_a)->next->next->content) // 312
-    {
-//        printf("312, RA\n");
         ra(pile_a);
-    }
 }
 
 void    sort_for_5(t_pile **pile_a, t_pile **pile_b)
@@ -91,35 +81,24 @@ void    sort_for_5(t_pile **pile_a, t_pile **pile_b)
 
 void    mega_sort(t_pile **pile_a, t_pile **pile_b, int size)
 {
-	int	chunk_size;
-	if (check_good_pile(*pile_a)) // 123
-        return;
-//        printf("good pile féro\n");
-/*     else if (check_good_pile_reverse(*pile_a)) // 321
-    {while } */
-    else
-	{
-		chunk_size = add_chunk(*pile_a, size);
-        (void)chunk_size;
-//		printf("chunk size = %d \n", chunk_size);
-		deportation_to_b(pile_a, pile_b, size);
-//		printf("etat des piles apres déportation b \n\n\n");
-//		print_manager(*pile_a, *pile_b);
-		deportation_to_a(pile_a, pile_b);
-//		printf("etat des piles apres déportation a \n\n\n");
-	}
-}
-
-void deportation_to_a(t_pile **pile_a, t_pile **pile_b)
-{
-    int size;
-
-    size = ft_pilesize(*pile_b);
-    while (size > 0)
+    int nb_chunks;
+    int chunk_size;
+    int nb_push;
+    
+    nb_chunks = nombre_chunk(size);
+    chunk_size = size / nb_chunks;
+    nb_push = 0;
+    while (*pile_a)
     {
-        rotate_max_to_top(pile_b);
-        pa(pile_a, pile_b);
-        /* ra(pile_a); */
-        size--;
+        if ((*pile_a)->index <= nb_push + chunk_size)
+        {
+            pb(pile_a, pile_b);
+            nb_push++;
+            if ((*pile_b)->index < nb_push - chunk_size / 2)
+                rb(pile_b);
+        }
+        else
+            ra(pile_a);
     }
+    push_back_greedy(pile_a, pile_b);
 }

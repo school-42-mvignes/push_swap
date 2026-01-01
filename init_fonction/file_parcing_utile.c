@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/26 15:46:38 by vignesmatth       #+#    #+#             */
-/*   Updated: 2025/12/27 13:15:35 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/01 11:58:46 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,7 @@ int selection_and_add(t_pile **pile_a, char *str)
     new = ft_pilenew((int)value);
     if (!new)
         return (0);
-    new->next = *pile_a;
-    *pile_a = new;
+    ft_piletadd_back(pile_a, new);
     return (1);
 }
 
