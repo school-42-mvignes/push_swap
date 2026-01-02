@@ -6,7 +6,7 @@
 #    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/26 16:21:52 by vignesmatth       #+#    #+#              #
-#    Updated: 2025/12/30 15:16:25 by vignesmatth      ###   ########.fr        #
+#    Updated: 2026/01/02 16:32:49 by vignesmatth      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,7 @@ INCLUDES    = -Ipush_s -Ilibft -Ifonction_sujet
 
 #=====Libft avec atoi modifier=====#
 LIBFT_DIR   = libft
-LIBFT       = $(LIBFT_DIR)/libft.a
+LIBFT_LIB   = $(LIBFT_DIR)/libft.a
 
 #=====Fonction demandé dans le sujet=====#
 FONCT_DIR   = sujet_fonction
@@ -32,10 +32,10 @@ PUSH_S_LIB  = $(PUSH_S_DIR)/push_s.a
 ALGO_DIR	= algo_fonction
 ALGO_LIB	=$(ALGO_DIR)/algo_fonction.a
 
-all: $(LIBFT) $(FONCT_LIB) $(PUSH_S_LIB) $(ALGO_LIB) $(NAME)
+all: $(LIBFT_LIB) $(FONCT_LIB) $(PUSH_S_LIB) $(ALGO_LIB) $(NAME)
 
-$(NAME): $(LIBFT) $(FONCT_LIB) $(PUSH_S_LIB) $(ALGO_LIB)
-	$(CC) $(CFLAGS) $(ALGO_LIB) $(PUSH_S_LIB) $(FONCT_LIB) $(LIBFT) -o $(NAME)
+$(NAME): $(LIBFT_LIB) $(FONCT_LIB) $(PUSH_S_LIB) $(ALGO_LIB)
+	$(CC) $(CFLAGS) $(ALGO_LIB) $(PUSH_S_LIB) $(FONCT_LIB) $(LIBFT_LIB) -o $(NAME)
 	@printf "\e[1;32m\n"
 	@printf "   ___           _       __                      \n"
 	@printf "  / _ \_   _ ___| |__   / _\_       ____ _ _ __   \n"
@@ -52,8 +52,9 @@ $(NAME): $(LIBFT) $(FONCT_LIB) $(PUSH_S_LIB) $(ALGO_LIB)
 	@printf "\e[0m\n"
 	@echo "Compilation terminée !"
 
-$(LIBFT):
+$(LIBFT_LIB):
 	@make -C $(LIBFT_DIR)
+	@make bonus -C $(LIBFT_DIR)
 
 $(FONCT_LIB):
 	@make -C $(FONCT_DIR)

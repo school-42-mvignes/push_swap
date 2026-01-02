@@ -6,13 +6,12 @@
 #    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/29 01:06:27 by vignesmatth       #+#    #+#              #
-#    Updated: 2025/12/31 16:42:26 by vignesmatth      ###   ########.fr        #
+#    Updated: 2026/01/02 16:22:10 by vignesmatth      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 SRCS		= file_init.c\
 			file_utils.c\
-			file_algo_chunk.c\
 			file_index.c\
 			file_chunk.c\
 

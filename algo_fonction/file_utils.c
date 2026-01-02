@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/28 18:07:53 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/01 15:22:08 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/01 17:29:50 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,16 +66,3 @@ int find_position(t_pile *pile, int target_index)
     }
     return (-1);
 }
-
-/* int find_min_index(t_pile *pile)
-{
-    int min = pile->index;
-    
-    while (pile)
-    {
-        if (pile->index < min)
-            min = pile->index;
-        pile = pile->next;
-    }
-    return (min);
-} */

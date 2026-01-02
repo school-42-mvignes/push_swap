@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/01 06:37:55 by mvignes           #+#    #+#             */
-/*   Updated: 2026/01/01 15:33:57 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/02 17:09:18 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ void			ft_piletadd_back(t_pile **pile_x, t_pile *new);
 /************************************************************/
 
 /**********#=====FILE_INIT.C=====#**********/
-t_pile    		*init_algo(t_pile **pile_a, t_pile **pile_b);
+void    		init_algo(t_pile **pile_a, t_pile **pile_b);
 void    		sort_for_3(t_pile **pile_a);
 void    		sort_for_5(t_pile **pile_a, t_pile **pile_b);
 void    		mega_sort(t_pile **pile_a, t_pile **pile_b, int size);
@@ -94,10 +94,7 @@ int 			find_position(t_pile *pile, int target_index);
 int 			check_good_pile_reverse(t_pile *pile_x);
 int 			check_good_pile(t_pile *pile_x);
 int 			find_max_index(t_pile *pile);
-
-/**********#=====FILE_ALGO_CHUNK.C=====#**********/
-void    		bring_to_top(t_pile **pile, int target_index, char pile_name);
-void    		push_back_greedy(t_pile **pile_a, t_pile **pile_b);
+void    		retour_pile_a(t_pile **pile_a, t_pile **pile_b);
 
 
 /************************************************************/

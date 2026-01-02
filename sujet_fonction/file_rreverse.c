@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 22:47:55 by vignesmatth       #+#    #+#             */
-/*   Updated: 2025/12/31 18:08:45 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/02 16:48:17 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,31 +47,3 @@ void	rrr(t_pile **pile_a, t_pile **pile_b)
 	ft_rreverse(pile_b);
 	write(1, "rrr\n", 4);
 }
-
-/* void	ft_rrb(t_pile **pile_b)
-{
-	t_pile	*new_start;
-	
-	if ((!(*pile_b)) || (!(*pile_b)->preview))
-		return;
-	new_start = *pile_b;
-	*pile_b = new_start->preview;
-	new_start->preview = NULL;
-}
-
-void	ft_rrr(t_pile **pile_a, t_pile **pile_b)
-{
-	t_pile	*new_start;
-	
-	if ((!(*pile_a)) || (!(*pile_a)->preview))
-		return;
-	new_start = *pile_a;
-	*pile_a = new_start->preview;
-	new_start->preview = NULL;
-******************************************
-	if ((!(*pile_b)) || (!(*pile_b)->preview))
-		return;
-	new_start = *pile_b;
-	*pile_b = new_start->preview;
-	new_start->preview = NULL;
-} */

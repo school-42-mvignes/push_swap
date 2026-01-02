@@ -6,13 +6,13 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 11:19:13 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/01 15:22:33 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/02 17:10:01 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-t_pile *init_algo(t_pile **pile_a, t_pile **pile_b)
+void    init_algo(t_pile **pile_a, t_pile **pile_b)
 {
     int size;
 
@@ -27,7 +27,6 @@ t_pile *init_algo(t_pile **pile_a, t_pile **pile_b)
         sort_for_5(pile_a, pile_b);
     else // le gros bébé a faire
         mega_sort(pile_a, pile_b, size);
-    return (*pile_a);
 }
 
 void    sort_for_3(t_pile **pile_a)
@@ -100,5 +99,31 @@ void    mega_sort(t_pile **pile_a, t_pile **pile_b, int size)
         else
             ra(pile_a);
     }
-    push_back_greedy(pile_a, pile_b);
+    retour_pile_a(pile_a, pile_b);
+}
+
+void    retour_pile_a(t_pile **pile_a, t_pile **pile_b)
+{
+    int max_index;
+    int pos;
+    int size;
+    
+    while (*pile_b)
+    {
+        size = ft_pilesize(*pile_b);
+        max_index = find_max_index(*pile_b);
+        pos = find_position(*pile_b, max_index);
+        if (pos <= size / 2)
+        {
+            while ((*pile_b)->index != max_index)
+                rb(pile_b);
+        }
+        else
+        {
+            while ((*pile_b)->index != max_index)
+                rrb(pile_b);
+        }
+        
+        pa(pile_a, pile_b);
+    }
 }

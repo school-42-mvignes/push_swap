@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 22:47:38 by vignesmatth       #+#    #+#             */
-/*   Updated: 2025/12/31 18:08:00 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/02 16:48:07 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,33 +46,3 @@ void	rr(t_pile **pile_a, t_pile **pile_b)
 	ft_rotate(pile_b);
 	write(1, "rr\n", 3);
 }
-
-/*
-void	ft_rb(t_pile **pile_b)
-{
-	t_pile	*new_start;
-	
-	if ((!(*pile_b)) || (!(*pile_b)->next))
-		return;
-	new_start = *pile_b;
-	*pile_b = new_start->next;
-	new_start->next = NULL;
-}
-
-void	ft_rr(t_pile **pile_a, t_pile **pile_b)
-{
-	t_pile	*new_start;
-	
-	if ((!(*pile_a)) || (!(*pile_a)->next))
-		return;
-	new_start = *pile_a;
-	*pile_a = new_start->next;
-	new_start->next = NULL;
-***********************************************
-	new_start = *pile_b;
-	if ((!(*pile_b)) || (!(*pile_b)->next))
-		return;
-	new_start = *pile_b;
-	*pile_b = new_start->next;
-	new_start->next = NULL;
-}*/

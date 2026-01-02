@@ -6,13 +6,11 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/31 16:15:36 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/01 15:20:19 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/01 17:42:31 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
-
 
 void chunk_replace(t_pile *pile_a, int chunk_num, int index, int nb_chunks, int chunk_size)
 {
@@ -78,7 +76,7 @@ int    nombre_chunk(int size)
     if (size <= 100)
         nb_chunks = 10;
     else if (size <= 500)
-        nb_chunks = 20;
+        nb_chunks = 16;
     else
         nb_chunks = 20;
     return (nb_chunks);
