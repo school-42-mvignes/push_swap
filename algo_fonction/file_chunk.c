@@ -6,7 +6,7 @@
 /*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/31 16:15:36 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/01 17:42:31 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/03 12:45:40 by vignesmatth      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,9 +74,9 @@ int    nombre_chunk(int size)
     int nb_chunks;
 
     if (size <= 100)
-        nb_chunks = 10;
+        nb_chunks = 9;
     else if (size <= 500)
-        nb_chunks = 16;
+        nb_chunks = 18;
     else
         nb_chunks = 20;
     return (nb_chunks);
