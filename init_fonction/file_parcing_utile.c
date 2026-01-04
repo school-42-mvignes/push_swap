@@ -3,73 +3,73 @@
 /*                                                        :::      ::::::::   */
 /*   file_parcing_utile.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/26 15:46:38 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/01 11:58:46 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/04 21:41:00 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void free_tab(char **tab)
+void	free_tab(char **tab)
 {
-    int i;
+	int	i;
 
-    if (!tab)
-        return;
-    i = 0;
-    while (tab[i])
-    {
-        free(tab[i]);
-        i++;
-    }
-    free(tab);
+	if (!tab)
+		return ;
+	i = 0;
+	while (tab[i])
+	{
+		free(tab[i]);
+		i++;
+	}
+	free(tab);
 }
 
-int selection_and_add(t_pile **pile_a, char *str)
+int	selection_and_add(t_pile **pile_a, char *str)
 {
-    long    value;
-    int     i;
-    t_pile  *new;
+	long	value;
+	int		i;
+	t_pile	*new;
 
-    if (!str || check_is_number(str))
-        return (0);
-    i = 0;
-    value = ft_atoi(str);
-    if (value == 0)
-    {
-        while (str[i] == '0')
-            i++;
-        if (str[i] != '\0')
-            return (0);
-    }
-    if (value < INT_MIN || value > INT_MAX)
-        return (0);
-    new = ft_pilenew((int)value);
-    if (!new)
-        return (0);
-    ft_piletadd_back(pile_a, new);
-    return (1);
+	if (!str || check_is_number(str))
+		return (0);
+	i = 0;
+	value = ft_atoi(str);
+	if (value == 0)
+	{
+		while (str[i] == '0')
+			i++;
+		if (str[i] != '\0')
+			return (0);
+	}
+	if (value < INT_MIN || value > INT_MAX)
+		return (0);
+	new = ft_pilenew((int)value);
+	if (!new)
+		return (0);
+	ft_piletadd_back(pile_a, new);
+	return (1);
 }
 
-t_pile *ft_mercato(t_pile **pile_a, char *av)
+t_pile	*ft_mercato(t_pile **pile_a, char *av)
 {
-    char    **tab;
-    int     i;
+	char	**tab;
+	int		i;
 
-    if (!av || av[0] == '\0')
-        return(red_alert(pile_a));
-    tab = ft_split(av, ' ');
-    if (!tab)
-        return(red_alert(pile_a));
-    i = 0;
-    while (tab[i])
-    {
-        if (!selection_and_add(pile_a, tab[i]))
-            return (free_and_exit(pile_a, tab));
-        i++;
-    }
-    free_tab(tab);
-    return (*pile_a);
+	if (!av || av[0] == '\0')
+		return (red_alert(pile_a));
+	tab = ft_split(av, ' ');
+	if (!tab)
+		return (red_alert(pile_a));
+	i = 0;
+	while (tab[i])
+	{
+		if (!selection_and_add(pile_a, tab[i]))
+			return (free_and_exit(pile_a, tab));
+		i++;
+	}
+	free_tab(tab);
+	return (*pile_a);
 }

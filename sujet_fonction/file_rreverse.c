@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   file_rreverse.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 22:47:55 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/02 16:48:17 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/04 21:41:12 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,9 @@ void	ft_rreverse(t_pile **pile_x)
 {
 	t_pile	*new_start;
 	t_pile	*new_end;
-	
-	if ((!(*pile_x)) || (!(*pile_x)->next))
-		return;
 
+	if ((!(*pile_x)) || (!(*pile_x)->next))
+		return ;
 	new_end = *pile_x;
 	while (new_end->next->next)
 		new_end = new_end->next;

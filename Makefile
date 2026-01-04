@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
+#    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/26 16:21:52 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/02 16:32:49 by vignesmatth      ###   ########.fr        #
+#    Updated: 2026/01/04 21:41:56 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,10 +32,10 @@ PUSH_S_LIB  = $(PUSH_S_DIR)/push_s.a
 ALGO_DIR	= algo_fonction
 ALGO_LIB	=$(ALGO_DIR)/algo_fonction.a
 
-all: $(LIBFT_LIB) $(FONCT_LIB) $(PUSH_S_LIB) $(ALGO_LIB) $(NAME)
+all: $(LIBFT_LIB) $(PUSH_S_LIB) $(FONCT_LIB) $(ALGO_LIB) $(NAME)
 
-$(NAME): $(LIBFT_LIB) $(FONCT_LIB) $(PUSH_S_LIB) $(ALGO_LIB)
-	$(CC) $(CFLAGS) $(ALGO_LIB) $(PUSH_S_LIB) $(FONCT_LIB) $(LIBFT_LIB) -o $(NAME)
+$(NAME): $(LIBFT_LIB) $(PUSH_S_LIB) $(FONCT_LIB) $(ALGO_LIB)
+	$(CC) $(CFLAGS) $(PUSH_S_LIB) $(ALGO_LIB) $(FONCT_LIB) $(LIBFT_LIB) -o $(NAME)
 	@printf "\e[1;32m\n"
 	@printf "   ___           _       __                      \n"
 	@printf "  / _ \_   _ ___| |__   / _\_       ____ _ _ __   \n"

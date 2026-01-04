@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   file_rotate.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 22:47:38 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/02 16:48:07 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/04 21:41:10 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,9 @@ static void	ft_rotate(t_pile **pile_x)
 {
 	t_pile	*old_start;
 	t_pile	*end;
-	
+
 	if ((!(*pile_x)) || (!(*pile_x)->next))
-		return;
+		return ;
 	old_start = *pile_x;
 	*pile_x = old_start->next;
 	end = *pile_x;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   file_fonction_pile.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 18:19:44 by mvignes           #+#    #+#             */
-/*   Updated: 2026/01/02 16:45:58 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/04 21:45:44 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,20 +50,20 @@ int	ft_pilesize(t_pile *pile_x)
 	return (i);
 }
 
-void ft_pileclear(t_pile **pile_x)
+void	ft_pileclear(t_pile **pile_x)
 {
-    t_pile *tmp;
+	t_pile	*tmp;
 
-    if (!pile_x)
-        return;
-
-    while (*pile_x)
-    {
-        tmp = (*pile_x)->next;
-        free(*pile_x);
-        *pile_x = tmp;
-    }
+	if (!pile_x)
+		return ;
+	while (*pile_x)
+	{
+		tmp = (*pile_x)->next;
+		free(*pile_x);
+		*pile_x = tmp;
+	}
 }
+
 void	ft_piletadd_back(t_pile **pile_x, t_pile *new)
 {
 	t_pile	*last;

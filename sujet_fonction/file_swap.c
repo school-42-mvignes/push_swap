@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   file_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 22:48:43 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/02 16:48:29 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/04 21:41:15 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,13 @@
 static void	ft_swap(t_pile **pile_x)
 {
 	t_pile	*tmp;
-	
+
 	if ((!(*pile_x)) || (!(*pile_x)->next))
-		return;
+		return ;
 	tmp = *pile_x;
 	*pile_x = (*pile_x)->next;
-    tmp->next = (*pile_x)->next;
-    (*pile_x)->next = tmp;
+	tmp->next = (*pile_x)->next;
+	(*pile_x)->next = tmp;
 }
 
 void	sa(t_pile **pile_a)

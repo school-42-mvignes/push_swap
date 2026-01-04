@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   file_index.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/31 16:18:13 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/01 16:13:18 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/04 21:39:20 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ void	index_replace(t_pile *pile_a, int value, int i)
 			break ;
 		tmp = tmp->next;
 	}
-    if (!tmp)
-        return;
+	if (!tmp)
+		return ;
 	tmp->index = i;
 }
 

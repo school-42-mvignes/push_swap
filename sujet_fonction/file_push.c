@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   file_push.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+        */
+/*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/18 22:44:40 by vignesmatth       #+#    #+#             */
-/*   Updated: 2025/12/31 18:07:36 by vignesmatth      ###   ########.fr       */
+/*   Updated: 2026/01/04 21:41:06 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	pb(t_pile **pile_a, t_pile **pile_b)
 	t_pile	*tmp;
 
 	if (!(*pile_a))
-        return;
+		return ;
 	tmp = *pile_a;
 	*pile_a = (*pile_a)->next;
 	tmp->next = *pile_b;
@@ -29,8 +29,8 @@ void	pa(t_pile **pile_a, t_pile **pile_b)
 {
 	t_pile	*tmp;
 
-    if (!(*pile_b))
-        return;
+	if (!(*pile_b))
+		return ;
 	tmp = *pile_b;
 	*pile_b = (*pile_b)->next;
 	tmp->next = *pile_a;
