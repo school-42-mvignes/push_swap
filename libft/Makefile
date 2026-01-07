@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
+#    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/09 17:23:37 by mvignes           #+#    #+#              #
-#    Updated: 2026/01/02 16:44:30 by vignesmatth      ###   ########.fr        #
+#    Updated: 2026/01/07 15:55:49 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -57,7 +57,7 @@ SRCS_BONUS = ft_lstnew_bonus.c\
 
 NAME   	= libft.a
 INC		= libft.h
-CC     	= cc -Wall -Wextra -Werror
+CC     	= cc -Wall -Wextra -Werror -g
 
 RM		= rm -f
 OBJS	  = $(SRCS:.c=.o)

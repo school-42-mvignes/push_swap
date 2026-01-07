@@ -6,44 +6,12 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 14:01:44 by mvignes           #+#    #+#             */
-/*   Updated: 2026/01/04 21:49:37 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/07 16:40:48 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-/*****************PRINT-PILE*****************/
-static void	print_pile(t_pile *pile_x)
-{
-	t_pile	*tmp;
-
-	if (!pile_x)
-	{
-		printf("  (vide)\n");
-		return ;
-	}
-	tmp = pile_x;
-	while (tmp)
-	{
-		printf("content: %ld, index: %d, chunk: %d/%d (size: %d)\n",
-			tmp->content, tmp->index, tmp->chunk, tmp->chunk_max,
-			tmp->chunk_size);
-		tmp = tmp->next;
-	}
-}
-
-/*****************PRINT-PILE*****************/
-void	print_manager(t_pile *pile_a, t_pile *pile_b)
-{
-	printf("\n========== ÉTAT DES PILES ==========\n");
-	printf("PILE A :\n");
-	print_pile(pile_a);
-	printf("\nPILE B :\n");
-	print_pile(pile_b);
-	printf("====================================\n\n");
-}
-
-/*****************INITIALISE-PILE*****************/
 static int	init_piles(t_pile **pile_a, t_pile **pile_b, int ac, char **av)
 {
 	int	i;
@@ -69,7 +37,6 @@ static int	init_piles(t_pile **pile_a, t_pile **pile_b, int ac, char **av)
 	return (1);
 }
 
-/*****************MAIN*****************/
 int	main(int ac, char *av[])
 {
 	t_pile	*pile_a;
@@ -80,7 +47,6 @@ int	main(int ac, char *av[])
 	if (!init_piles(&pile_a, &pile_b, ac, av))
 		return (0);
 	init_algo(&pile_a, &pile_b);
-	/* print_manager(pile_a, pile_b); */
 	ft_pileclear(&pile_a);
 	return (0);
 }

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: vignesmattheu <vignesmattheu@student.42    +#+  +:+       +#+         #
+#    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/26 16:10:23 by vignesmatth       #+#    #+#              #
-#    Updated: 2025/12/29 01:41:14 by vignesmatth      ###   ########.fr        #
+#    Updated: 2026/01/07 15:55:02 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,7 @@ SRCS= file_check_error.c\
 NAME   		= push_s.a
 INCLUDES	= -I. -I.. -I../libft
 CC          = gcc
-CFLAGS      = -Wall -Wextra -Werror
+CFLAGS      = -Wall -Wextra -Werror -g
 
 RM			= rm -f
 OBJS	 	= $(SRCS:.c=.o)
