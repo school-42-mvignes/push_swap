@@ -6,27 +6,27 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/26 16:21:52 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/04 21:41:56 by mvignes          ###   ########.fr        #
+#    Updated: 2026/01/12 19:49:13 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME        = push_swap
+NAME		= push_swap
 INC			= push_swap.h
-CC          = gcc
-CFLAGS      = -Wall -Wextra -Werror -g
-INCLUDES    = -Ipush_s -Ilibft -Ifonction_sujet
+CC			= gcc
+CFLAGS		= -Wall -Wextra -Werror -g
+INCLUDES	= -Ipush_s -Ilibft -Ifonction_sujet
 
 #=====Libft avec atoi modifier=====#
-LIBFT_DIR   = libft
-LIBFT_LIB   = $(LIBFT_DIR)/libft.a
+LIBFT_DIR	= libft
+LIBFT_LIB	= $(LIBFT_DIR)/libft.a
 
 #=====Fonction demandé dans le sujet=====#
-FONCT_DIR   = sujet_fonction
-FONCT_LIB   = $(FONCT_DIR)/fonction_sujet.a
+FONCT_DIR	= sujet_fonction
+FONCT_LIB	= $(FONCT_DIR)/fonction_sujet.a
 
 #=====Fonction pour initialisé le programme=====#
-PUSH_S_DIR  = init_fonction
-PUSH_S_LIB  = $(PUSH_S_DIR)/push_s.a
+PUSH_S_DIR	= init_fonction
+PUSH_S_LIB	= $(PUSH_S_DIR)/push_s.a
 
 #=====Fonction algorithme=====# pas encore codé, faut encore faire les fonctions et le makefile
 ALGO_DIR	= algo_fonction

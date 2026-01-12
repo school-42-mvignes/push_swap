@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/28 18:07:53 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/04 21:39:30 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/12 17:48:03 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,4 +67,29 @@ int	find_position(t_pile *pile, int target_index)
 		pile = pile->next;
 	}
 	return (-1);
+}
+
+void	return_pile_a(t_pile **pile_a, t_pile **pile_b)
+{
+	int	max_index;
+	int	pos;
+	int	size;
+
+	while (*pile_b)
+	{
+		size = ft_pilesize(*pile_b);
+		max_index = find_max_index(*pile_b);
+		pos = find_position(*pile_b, max_index);
+		if (pos <= size / 2)
+		{
+			while ((*pile_b)->index != max_index)
+				rb(pile_b);
+		}
+		else
+		{
+			while ((*pile_b)->index != max_index)
+				rrb(pile_b);
+		}
+		pa(pile_a, pile_b);
+	}
 }

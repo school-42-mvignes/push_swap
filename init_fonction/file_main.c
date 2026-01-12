@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 14:01:44 by mvignes           #+#    #+#             */
-/*   Updated: 2026/01/07 16:40:48 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/12 17:44:55 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static int	init_piles(t_pile **pile_a, t_pile **pile_b, int ac, char **av)
 		ft_pileclear(pile_a);
 		return (0);
 	}
-	if (ft_pilesize(*pile_a) < 2)
+	if (ft_pilesize(*pile_a) < 1)
 		return (0);
 	return (1);
 }

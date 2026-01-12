@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 11:19:13 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/04 21:48:35 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/12 17:51:38 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ void	init_algo(t_pile **pile_a, t_pile **pile_b)
 		sa(pile_a);
 	else if (size == 3)
 		sort_for_3(pile_a);
+	else if (size == 4)
+		sort_for_4(pile_a, pile_b);
 	else if (size == 5)
 		sort_for_5(pile_a, pile_b);
 	else
@@ -62,6 +64,22 @@ void	sort_for_3(t_pile **pile_a)
 	else if ((*pile_a)->content > (*pile_a)->next->next->content
 		&& (*pile_a)->next->content < (*pile_a)->next->next->content)
 		ra(pile_a);
+}
+
+void	sort_for_4(t_pile **pile_a, t_pile **pile_b)
+{
+	int	size;
+
+	size = ft_pilesize(*pile_a);
+	while (size--)
+	{
+		if ((*pile_a)->index == 0)
+			pb(pile_a, pile_b);
+		else
+			ra(pile_a);
+	}
+	sort_for_3(pile_a);
+	pa(pile_a, pile_b);
 }
 
 void	sort_for_5(t_pile **pile_a, t_pile **pile_b)
@@ -104,30 +122,5 @@ void	mega_sort(t_pile **pile_a, t_pile **pile_b, int size)
 		else
 			ra(pile_a);
 	}
-	retour_pile_a(pile_a, pile_b);
-}
-
-void	retour_pile_a(t_pile **pile_a, t_pile **pile_b)
-{
-	int	max_index;
-	int	pos;
-	int	size;
-
-	while (*pile_b)
-	{
-		size = ft_pilesize(*pile_b);
-		max_index = find_max_index(*pile_b);
-		pos = find_position(*pile_b, max_index);
-		if (pos <= size / 2)
-		{
-			while ((*pile_b)->index != max_index)
-				rb(pile_b);
-		}
-		else
-		{
-			while ((*pile_b)->index != max_index)
-				rrb(pile_b);
-		}
-		pa(pile_a, pile_b);
-	}
+	return_pile_a(pile_a, pile_b);
 }

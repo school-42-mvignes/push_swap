@@ -6,13 +6,13 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/26 16:10:23 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/07 15:55:02 by mvignes          ###   ########.fr        #
+#    Updated: 2026/01/12 17:36:13 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 SRCS= file_check_error.c\
 	  file_fonction_pile.c\
-	  file_parcing_utile.c\
+	  file_parsing_utile.c\
 	  file_main.c\
 
 NAME   		= push_s.a
