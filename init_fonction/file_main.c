@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 14:01:44 by mvignes           #+#    #+#             */
-/*   Updated: 2026/01/12 17:44:55 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/26 14:06:06 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,8 @@ int	main(int ac, char *av[])
 		return (0);
 	if (!init_piles(&pile_a, &pile_b, ac, av))
 		return (0);
-	init_algo(&pile_a, &pile_b);
+	if (!check_good_pile(pile_a))
+		init_algo(&pile_a, &pile_b);
 	ft_pileclear(&pile_a);
 	return (0);
 }
