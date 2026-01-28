@@ -6,11 +6,23 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 14:01:44 by mvignes           #+#    #+#             */
-/*   Updated: 2026/01/26 14:06:06 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/27 15:10:37 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
+int	is_valid_space(char *av)
+{
+	int	i;
+
+	i = 0;
+	while (av[i] == 32 || (av[i] >= 9 && av[i] <= 13))
+		i++;
+	if (av[i] == '\0')
+		return (1);
+	return (0);
+}
 
 static int	init_piles(t_pile **pile_a, t_pile **pile_b, int ac, char **av)
 {
@@ -21,10 +33,14 @@ static int	init_piles(t_pile **pile_a, t_pile **pile_b, int ac, char **av)
 	i = 1;
 	while (i < ac)
 	{
-		*pile_a = ft_mercato(pile_a, av[i]);
-		if (!*pile_a)
-			return (0);
-		i++;
+		if (is_valid_space(av[i]))
+			i++;
+		else
+		{
+			*pile_a = ft_mercato(pile_a, av[i++]);
+			if (!*pile_a)
+				return (0);
+		}
 	}
 	if (manager_error(*pile_a))
 	{

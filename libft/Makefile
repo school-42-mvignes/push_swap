@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/09 17:23:37 by mvignes           #+#    #+#              #
-#    Updated: 2026/01/24 14:15:39 by mvignes          ###   ########.fr        #
+#    Updated: 2026/01/27 15:13:36 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -57,7 +57,7 @@ SRCS_BONUS = ft_lstnew_bonus.c\
 
 NAME   	= libft.a
 INC		= libft.h
-CC     	= cc -Wall -Wextra -Werror -g
+CC     	= cc -Wall -Wextra -Werror -g #-fsanitize=address,leak,undefined
 
 MAKEFLAGS	+= --no-print-directory
 

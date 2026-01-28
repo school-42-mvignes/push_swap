@@ -6,7 +6,7 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/29 01:06:27 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/24 14:15:19 by mvignes          ###   ########.fr        #
+#    Updated: 2026/01/27 15:13:13 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,7 +19,7 @@ SRCS		= file_init.c\
 NAME   		= algo_fonction.a
 INCLUDES	= -I. -I.. -I../libft
 CC          = gcc
-CFLAGS      = -Wall -Wextra -Werror -g
+CFLAGS      = -Wall -Wextra -Werror -g #-fsanitize=address,leak,undefined
 
 MAKEFLAGS	+= --no-print-directory
 

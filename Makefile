@@ -6,14 +6,14 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/26 16:21:52 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/26 14:15:56 by mvignes          ###   ########.fr        #
+#    Updated: 2026/01/27 15:13:48 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		= push_swap
 INC			= push_swap.h
 CC			= gcc
-CFLAGS		= -Wall -Wextra -Werror -g
+CFLAGS		= -Wall -Wextra -Werror -g #-fsanitize=address,leak,undefined
 INCLUDES	= -Ipush_s -Ilibft -Ifonction_sujet
 
 MAKEFLAGS	+= --no-print-directory

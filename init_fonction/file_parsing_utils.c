@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/26 15:46:38 by vignesmatth       #+#    #+#             */
-/*   Updated: 2026/01/12 17:38:16 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/27 15:03:05 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ t_pile	*ft_mercato(t_pile **pile_a, char *av)
 
 	if (!av || av[0] == '\0')
 		return (red_alert(pile_a));
-	tab = ft_split(av, ' ');
+	tab = ft_split(av);
 	if (!tab)
 		return (red_alert(pile_a));
 	i = 0;

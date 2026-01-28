@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/01 06:37:55 by mvignes           #+#    #+#             */
-/*   Updated: 2026/01/12 17:51:19 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/01/28 12:29:40 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@
 /*********************-*Structure_pile*-*********************/
 /*********************-*-*-*-*-*-*--*-*-*********************/
 /************************************************************/
+
 typedef struct s_pile
 {
 	long int		content;
@@ -43,7 +44,6 @@ typedef struct s_pile
 
 /**********#=====FILE_MAIN.C=====#**********/
 int					main(int ac, char *av[]);
-void				print_manager(t_pile *pile_a, t_pile *pile_b);
 
 /**********#=====FILE_PARCING.C=====#**********/
 t_pile				*ft_mercato(t_pile **pile_a, char *av);

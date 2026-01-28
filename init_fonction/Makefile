@@ -6,19 +6,19 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/26 16:10:23 by vignesmatth       #+#    #+#              #
-#    Updated: 2026/01/24 14:15:28 by mvignes          ###   ########.fr        #
+#    Updated: 2026/01/28 12:42:34 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 SRCS= file_check_error.c\
 	  file_fonction_pile.c\
-	  file_parsing_utile.c\
+	  file_parsing_utils.c\
 	  file_main.c\
 
 NAME   		= push_s.a
 INCLUDES	= -I. -I.. -I../libft
 CC          = gcc
-CFLAGS      = -Wall -Wextra -Werror -g
+CFLAGS      = -Wall -Wextra -Werror -g #-fsanitize=address,leak,undefined
 
 MAKEFLAGS	+= --no-print-directory
 
