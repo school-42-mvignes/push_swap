@@ -171,7 +171,7 @@ Répartition des opérations sur un tirage de 500 valeurs (5 771 opérations) : 
 
 ## Choix techniques
 
-**Des listes chaînées plutôt que des tableaux.** Les opérations du sujet ne touchent que les extrémités des piles : avec une liste, un `push` ou un `swap` se résume à déplacer deux ou trois pointeurs, sans rien décaler.
+**Des listes chaînées plutôt que des tableaux.** Les opérations du sujet ne touchent que les extrémités des piles : avec une liste, un `push` ou un `swap` se résume à déplacer deux ou trois pointeurs, sans rien décaler. C'était aussi l'occasion de mieux comprendre les listes chaînées sur un vrai projet, et plus seulement dans la libft.
 
 **Chunk sort après un premier essai par médianes.** Avant de coder, j'ai regardé plusieurs tris (quick sort, merge sort, tim sort, heap sort, bubble sort). J'ai d'abord essayé un tri par médianes, qui ne donnait pas assez peu d'opérations pour viser les meilleures notes, puis je suis passé au tri par chunks, que j'ai ensuite simplifié en une seule boucle avec une fenêtre glissante.
 
@@ -251,6 +251,10 @@ push_swap/
 
 - [Divide and Conquer Algorithms (PDF)](https://www.cs.upc.edu/~conrado/research/talks/dmd06.pdf)
 - [Quicksort Explained](https://me.dt.in.th/page/Quicksort/)
+
+### Usage de l'IA
+
+L'IA a été utilisée pour me faire des exercices sur les listes chaînées, et pour vérifier que le README respectait le sujet.
 
 ## Auteur
 
