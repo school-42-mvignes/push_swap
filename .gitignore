@@ -1,3 +1,5 @@
 *.o
 checker*
 push_swap
+demo/
+.DS_Store
